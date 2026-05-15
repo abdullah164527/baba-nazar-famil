@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Baba Nazar Dynasty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-glow: rgba(230, 57, 70, 0.18);
+            --bg: #f8f9fa;
+            --bg-soft: #f1f3f5;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        @media (prefers-reduced-motion) {
+            :root {
+                --animation-duration: 0ms !important;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background orbs */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .orb:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: #ffb703;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: -12s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -50px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* --- Header Section --- */
+        header {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.8rem, 9vw, 5.5rem);
+            margin: 10px 0 20px 0;
+            background: linear-gradient(to right, #111, var(--primary), #111);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 25px var(--primary-glow));
+            letter-spacing: 3px;
+        }
+
+        /* --- Main Grid --- */
+        .container {
+            max-width: 1400px;
+            margin: -150px auto 120px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Professional Card Styling --- */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 36px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+            
+            opacity: 0;
+            transform: translateY(40px);
+            
+            transition: all 600ms var(--ease);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            border-radius: 100px;
+            opacity: 0;
+            transition: all 500ms var(--ease);
+            transform: scaleX(0);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08), 0 0 30px var(--primary-glow);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        .card.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 40px var(--primary-glow);
+        }
+
+        .container.dimmed .card:not(.active) {
+            opacity: 0.4;
+            filter: grayscale(0.5);
+        }
+
+        .card-header {
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 16px;
+        }
+
+        .card-header h2 {
+            font-family: 'Cinzel', serif;
+            margin: 0;
+            font-size: 1.7rem;
+        }
+
+        .card-header .partner {
+            color: var(--primary);
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 6px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        /* --- Content Styling --- */
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--primary);
+            margin: 22px 0 12px 0;
+            font-weight: 600;
+        }
+
+        .list-item {
+            list-style: none;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            transform: translateX(0);
+            transition: all 300ms var(--ease);
+        }
+
+        .list-item:hover {
+            transform: translateX(6px);
+            color: var(--primary);
+        }
+
+        .list-item:last-child { border: none; }
+
+        .list-item span {
+            margin-right: 12px;
+            font-size: 0.75rem;
+            opacity: 0.5;
+            font-weight: 600;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            background: var(--primary-glow);
+            color: var(--primary);
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .shaheed {
+            color: #b58900;
+            font-weight: 500;
+        }
+
+        .deceased {
+            opacity: 0.7;
+        }
+
+        /* Root Card */
+        .root-card {
+            grid-column: 1 / -1;
+            background: rgba(230, 57, 70, 0.08);
+            border-color: var(--primary);
+            animation: pulse 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 20px var(--primary-glow); }
+            to { box-shadow: 0 0 50px var(--primary-glow); }
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: all 400ms var(--ease);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; gap: 24px; }
+            header { height: 50vh; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <header>
+        <div class="subtitle">The Legacy of</div>
+        <h1>Baba Nazar</h1>
+        <p style="color: var(--primary); font-weight: 500; font-size: 1.1rem;">Family Heritage & Tree</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- MATRIARCH & PATRIARCH -->
+        <div class="card root-card">
+            <div class="card-header" style="text-align: center;">
+                <h2>Nazar Muhammad & Ruquaiya Begum</h2>
+                <div class="partner">Founders of the Family</div>
+            </div>
+            <div class="section-title" style="text-align:center">The Seven Pillars</div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; text-align: center; padding-top: 12px;">
+                <div class="list-item">Zafar</div>
+                <div class="list-item">Mazhar</div>
+                <div class="list-item">Arshad</div>
+                <div class="list-item">Amjad</div>
+                <div class="list-item">Moazzam</div>
+                <div class="list-item">Saeeda</div>
+                <div class="list-item">Nazim</div>
+            </div>
+        </div>
+
+        <!-- ZAFAR -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Zafar Iqbal</h2>
+                <span class="partner">Shamim | Nazia Begum | Maryam Bibi</span>
+            </div>
+            <div class="section-title">Descendants</div>
+            <div class="list-item"><span>01</span> Bushra Kousar <small style="margin-left:10px; opacity:0.5">(Nazia)</small></div>
+            <div class="list-item"><span>02</span> Daniyal <small style="margin-left:10px; opacity:0.5">(Maryam)</small></div>
+            <div class="list-item"><span>03</span> Mehak</div>
+            <div class="list-item"><span>04</span> Subhan</div>
+            <div class="list-item"><span>05</span> Hania</div>
+            <div class="list-item style="opacity: 0.8;"><span>•</span> Ali <small class="tag">Step</small></div>
+        </div>
+
+        <!-- MAZHAR -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Mazhar Iqbal</h2>
+                <span class="partner">Sajida Kousar</span>
+            </div>
+            <div class="section-title">Descendants</div>
+            <div class="list-item shaheed"><span>01</span> Bilal (Shaheed) 🌹</div>
+            <div class="list-item"><span>02</span> Ayesha Kousar</div>
+            <div class="list-item"><span>03</span> Fatima Kousar</div>
+            <div class="list-item"><span>04</span> Muhammad Taha</div>
+            <div class="list-item"><span>05</span> Abeera</div>
+        </div>
+
+        <!-- ARSHAD -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Arshad Iqbal</h2>
+                <span class="partner">Rubeena Kousar</span>
+            </div>
+            <div class="section-title">Descendants</div>
+            <div class="list-item"><span>01</span> Laiba Kousar</div>
+            <div class="list-item"><span>02</span> Salma Kousar</div>
+            <div class="list-item"><span>03</span> Ubaidullah</div>
+            <div class="list-item"><span>04</span> Inamullah</div>
+            <div class="list-item"><span>05</span> Touseefullah</div>
+            <div class="list-item"><span>06</span> Asadullah</div>
+            <div class="list-item"><span>07</span> Saadullah</div>
+            <div class="list-item"><span>08</span> Nawal Jannat</div>
+        </div>
+
+        <!-- AMJAD -->
+        <div class="card deceased">
+            <div class="card-header">
+                <h2>Late Amjad Iqbal</h2>
+                <span class="partner">Faiza | Tayyaba | Iram</span>
+            </div>
+            <div class="section-title">Descendants</div>
+            <div class="list-item"><span>01</span> Rehan</div>
+            <div class="list-item"><span>02</span> Abdullah</div>
+            <div class="list-item"><span>03</span> Zohaib</div>
+            <div class="list-item"><span>04</span> Maham</div>
+            <div class="list-item"><span>05</span> Haseeb</div>
+        </div>
+
+        <!-- MOAZZAM -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Moazzam Iqbal</h2>
+                <span class="partner">Sadia Kanwal | Nosheen Kousar</span>
+            </div>
+            <div class="section-title">Descendants</div>
+            <div class="list-item"><span>01</span> Two Daughters</div>
+            <div class="list-item style="opacity: 0.8;"><span>•</span> Muhammad Ali <small class="tag">Step</small></div>
+            <div class="list-item style="opacity: 0.8;"><span>•</span> Ismail <small class="tag">Step</small></div>
+        </div>
+
+        <!-- SAEEDA -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Saeeda Kousar</h2>
+                <span class="partner">Late Ali Asghar</span>
+            </div>
+            <div class="section-title">Descendants</div>
+            <div class="list-item"><span>01</span> Muhammad Abdullah</div>
+            <div class="list-item"><span>02</span> Tayyaba Kousar</div>
+            <div class="list-item"><span>03</span> Zara Kousar</div>
+            <div class="list-item"><span>04</span> Saifullah</div>
+        </div>
+
+        <!-- NAZIM -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Nazim Iqbal</h2>
+                <span class="partner">Ayesha Bibi</span>
+            </div>
+            <div class="section-title">Descendants</div>
+            <div class="list-item"><span>01</span> Musfira</div>
+            <div class="list-item"><span>02</span> Hansa</div>
+            <div class="list-item"><span>03</span> Afra</div>
+            <div class="list-item"><span>04</span> Muhammad</div>
+            <div class="list-item"><span>05</span> Yousaf</div>
+            <div class="list-item"><span>06</span> Saad</div>
+        </div>
+
+    </div>
+
+    <button class="back-to-top">↑</button>
+
+    <script>
+        // Stagger scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if(entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible')
+                    }, index * 90)
+                }
+            })
+        }, {threshold: 0.1, rootMargin: '0px 0px 100px 0px'})
+
+        document.querySelectorAll('.card').forEach(card => observer.observe(card))
+
+        // Branch selection
+        const cards = document.querySelectorAll('.card');
+        const container = document.querySelector('.container');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                if(card.classList.contains('active')) {
+                    card.classList.remove('active')
+                    container.classList.remove('dimmed')
+                } else {
+                    cards.forEach(c => c.classList.remove('active'))
+                    card.classList.add('active')
+                    container.classList.add('dimmed')
+                }
+            })
+        })
+
+        // Back to top button
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 800) {
+                backToTop.classList.add('visible')
+            } else {
+                backToTop.classList.remove('visible')
+            }
+        })
+        backToTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}))
+
+    </script>
+
+</body>
+</html>
